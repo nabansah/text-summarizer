@@ -102,6 +102,8 @@ What it does: Limits the maximum length of the model's response in tokens (rough
 Why 300?: Provides enough room for a comprehensive summary (typically 200-250 words) while preventing excessively long outputs
 Impact: Shorter summaries use fewer API tokens, reducing costs. You can increase this for longer summaries or decrease for very brief ones
 
+Tried changing to 30 - It give me a sentence of 16 words and sentence was not completed.
+
 **temperature=0.3**
 What it does: Controls randomness in the model's output (range: 0.0 to 2.0)
 0.0 = Very deterministic, always gives the same response for identical input
@@ -110,6 +112,7 @@ What it does: Controls randomness in the model's output (range: 0.0 to 2.0)
 Why 0.3?: For text summarization, we want consistent, factual summaries rather than creative variations
 Impact: Lower values produce more reliable, focused summaries; higher values might introduce more varied but potentially less accurate phrasing
 
+Tried changing to 2.0 - It gave some special characters and random text towards the end of the summary.
 
 **input_text = sys.stdin.read().strip()**
 
