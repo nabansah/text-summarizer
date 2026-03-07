@@ -94,3 +94,36 @@ Be aware that using OpenAI's API incurs costs based on token usage. Monitor your
 ## License
 
 This project is open source. Please check the license file for details.
+
+##**NOTES**
+
+**max_tokens=300**
+What it does: Limits the maximum length of the model's response in tokens (roughly 4 characters per token in English)
+Why 300?: Provides enough room for a comprehensive summary (typically 200-250 words) while preventing excessively long outputs
+Impact: Shorter summaries use fewer API tokens, reducing costs. You can increase this for longer summaries or decrease for very brief ones
+
+**temperature=0.3**
+What it does: Controls randomness in the model's output (range: 0.0 to 2.0)
+0.0 = Very deterministic, always gives the same response for identical input
+1.0 = Balanced creativity (default)
+2.0 = Highly creative/random
+Why 0.3?: For text summarization, we want consistent, factual summaries rather than creative variations
+Impact: Lower values produce more reliable, focused summaries; higher values might introduce more varied but potentially less accurate phrasing
+
+
+**input_text = sys.stdin.read().strip()**
+
+sys.stdin.read(): Reads all input from standard input until EOF (End of File)
+.strip(): Removes leading/trailing whitespace from the input
+This allows users to paste or type multi-line text
+
+**except KeyboardInterrupt: block**
+KeyboardInterrupt: Exception raised when user presses Ctrl+C
+Purpose: Provides a clean exit when user wants to cancel input
+sys.exit(0): Exits the program with code 0 (success)
+Why This Is Needed
+Multi-line input: sys.stdin.read() can capture multiple lines of text, unlike input() which only gets one line
+
+Graceful cancellation: Without this, Ctrl+C would cause an ugly error message and traceback
+
+User experience: Gives users control to cancel if they change their mind about entering text
